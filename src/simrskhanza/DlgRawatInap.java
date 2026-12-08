@@ -4998,6 +4998,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='15' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -5048,17 +5056,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataRawatInapYangDitanganiDokter.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1760px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5067,6 +5065,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='15' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -5117,17 +5123,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataRawatInapYangDitanganiDokter.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1760px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5136,6 +5132,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='15' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -5186,17 +5190,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataRawatInapYangDitanganiDokter.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1760px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5308,6 +5302,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='15' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI PERAWAT<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -5358,17 +5360,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataRawatInapYangDitanganiPerawat.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1760px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI PERAWAT<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5377,6 +5369,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='15' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI PERAWAT<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -5427,17 +5427,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataRawatInapYangDitanganiPerawat.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1760px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI PERAWAT<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5446,6 +5436,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='15' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI PERAWAT<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -5496,17 +5494,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataRawatInapYangDitanganiPerawat.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1760px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI PERAWAT<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5617,6 +5605,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='18' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER DAN PERAWAT<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -5673,17 +5669,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataRawatInapYangDitanganiDokterDanPerawat.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2090px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER DAN PERAWAT<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5692,6 +5678,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='18' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER DAN PERAWAT<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -5748,17 +5742,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataRawatInapYangDitanganiDokterDanPerawat.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2090px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER DAN PERAWAT<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5767,6 +5751,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='18' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER DAN PERAWAT<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -5823,17 +5815,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataRawatInapYangDitanganiDokterDanPerawat.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2090px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA RAWAT INAP YANG DITANGANI DOKTER DAN PERAWAT<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5947,6 +5929,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='24' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PEMERIKSAAN RAWAT INAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -6015,17 +6005,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataPemeriksaanRawatInap.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2750px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PEMERIKSAAN RAWAT INAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -6034,6 +6014,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='24' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PEMERIKSAAN RAWAT INAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -6102,17 +6090,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataPemeriksaanRawatInap.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2750px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PEMERIKSAAN RAWAT INAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -6121,6 +6099,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='24' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PEMERIKSAAN RAWAT INAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -6189,17 +6175,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataPemeriksaanRawatInap.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2750px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PEMERIKSAAN RAWAT INAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -6306,6 +6282,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='25' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PEMERIKSAAN OBSTETRI RAWAT INAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
@@ -6376,17 +6360,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataPemeriksaanObstetriRawatInap.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2860px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PEMERIKSAAN OBSTETRI RAWAT INAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -6395,6 +6369,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='25' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PEMERIKSAAN OBSTETRI RAWAT INAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
@@ -6465,17 +6447,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataPemeriksaanObstetriRawatInap.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2860px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PEMERIKSAAN OBSTETRI RAWAT INAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -6484,6 +6456,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='25' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PEMERIKSAAN OBSTETRI RAWAT INAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
@@ -6554,17 +6534,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataPemeriksaanObstetriRawatInap.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2860px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PEMERIKSAAN OBSTETRI RAWAT INAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -6672,6 +6642,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='22' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PEMERIKSAAN GINEKOLOGI RAWAT INAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
@@ -6736,17 +6714,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataPemeriksaanGinekologiRawatInap.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2530px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PEMERIKSAAN GINEKOLOGI RAWAT INAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -6755,6 +6723,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='22' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PEMERIKSAAN GINEKOLOGI RAWAT INAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
@@ -6819,17 +6795,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataPemeriksaanGinekologiRawatInap.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2530px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PEMERIKSAAN GINEKOLOGI RAWAT INAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -6838,6 +6804,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='22' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PEMERIKSAAN GINEKOLOGI RAWAT INAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
@@ -6902,17 +6876,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 f = new File("DataPemeriksaanGinekologiRawatInap.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='2530px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PEMERIKSAAN GINEKOLOGI RAWAT INAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -11504,7 +11468,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         }
     }
 
-    private void BtnLaporanMESOActionPerformed(java.awt.event.ActionEvent evt) {                                                    
+    private void BtnLaporanMESOActionPerformed(java.awt.event.ActionEvent evt) {
         if(TNoRw.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
             TCari.requestFocus();
