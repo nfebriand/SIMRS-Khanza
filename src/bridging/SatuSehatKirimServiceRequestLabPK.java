@@ -6,6 +6,7 @@ package bridging;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -471,43 +472,6 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
-        if(ceksukses){
-            JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
-            return;
-        }
-        if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
-            //TCari.requestFocus();
-        }else if(tabMode.getRowCount()!=0){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            try {
-                try (BufferedWriter bw = new BufferedWriter(new FileWriter(new File("file2.css")))) {
-                    bw.write(".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}.head td{border-right: 1px solid #777777;font: 8.5px tahoma;height:10px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}.isi a{text-decoration:none;color:#8b9b95;padding:0 0 0 0px;font-family: Tahoma;font-size: 8.5px;}.isi2 td{font: 8.5px tahoma;height:12px;background: #ffffff;color:#323232;}.isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}.isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}");
-                    bw.flush();
-                }
-                String pilihan = (String) JOptionPane.showInputDialog(null, "Silahkan pilih laporan..!", "Pilihan Cetak", JOptionPane.QUESTION_MESSAGE, null, new Object[] {
-                    "Laporan 1 (HTML)", "Laporan 2 (WPS)", "Laporan 3 (CSV)", "Laporan 4 (XLSX)"
-                }, "Laporan 1 (HTML)");
-                switch (pilihan) {
-                    case "Laporan 1 (HTML)":
-                        Valid.exportHtmlSmc("DataSatuSehatServiceRequestLabPK.html", "Data Service Request Lab PK Satu Sehat", tbObat);
-                        break;
-                    case "Laporan 2 (WPS)":
-                        Valid.exportWPSSmc("DataSatuSehatServiceRequestLabPK.wps", "Data Service Request Lab PK Satu Sehat", tbObat);
-                        break;
-                    case "Laporan 3 (CSV)":
-                        Valid.exportCSVSmc("DataSatuSehatServiceRequestLabPK.csv", tbObat);
-                        break;
-                    case "Laporan 4 (XLSX)":
-                        Valid.exportXlsxSmc("DataSatuSehatServiceRequestLabPK.xlsx", tbObat);
-                        break;
-                }
-            } catch (Exception e) {
-                System.out.println("Notifikasi : "+e);
-            }
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-
         /*
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try{
@@ -577,28 +541,124 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
             );
             bg.close();
 
-            File f = new File("DataSatuSehatServiceRequestLabPK.html");
-            BufferedWriter bw = new BufferedWriter(new FileWriter(f));
-            bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                            "<tr class='isi2'>"+
-                                "<td valign='top' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT SERVICE REQUEST LAB PK<br><br></font>"+
-                                "</td>"+
-                           "</tr>"+
-                        "</table>")
-            );
-            bw.close();
-            Desktop.getDesktop().browse(f.toURI());
+            File f;
+            BufferedWriter bw;
+
+            String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
+            switch (pilihan) {
+                case "Laporan 1 (HTML)":
+                    f = new File("DataSatuSehatServiceRequestLabPK.html");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT SERVICE REQUEST LAB PK<br><br></font>"+
+                                        "</td>"+
+                                   "</tr>"+
+                                "</table>")
+                    );
+                    bw.close();
+                    LoadHTML.setText("");
+                    Desktop.getDesktop().browse(f.toURI());
+                    break;
+                case "Laporan 2 (WPS)":
+                    f = new File("DataSatuSehatServiceRequestLabPK.wps");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT SERVICE REQUEST LAB PK<br><br></font>"+
+                                        "</td>"+
+                                   "</tr>"+
+                                "</table>")
+                    );
+                    bw.close();
+                    LoadHTML.setText("");
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 3 (Excel)":
+                    f = new File("DataSatuSehatServiceRequestLabPK.xls");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT SERVICE REQUEST LAB PK<br><br></font>"+
+                                        "</td>"+
+                                   "</tr>"+
+                                "</table>")
+                    );
+                    bw.close();
+                    LoadHTML.setText("");
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 4 (CSV)":
+                    f = new File("DataSatuSehatServiceRequestLabPK.csv");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                    bw.close();
+                    LoadHTML.setText("");
+                    Valid.panggilUrl2(f.toString());
+                    break;
+            }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
         this.setCursor(Cursor.getDefaultCursor());
         */
+        if(ceksukses){
+            JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
+            return;
+        }
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            try {
+                try (BufferedWriter bw = new BufferedWriter(new FileWriter(new File("file2.css")))) {
+                    bw.write(".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}.head td{border-right: 1px solid #777777;font: 8.5px tahoma;height:10px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}.isi a{text-decoration:none;color:#8b9b95;padding:0 0 0 0px;font-family: Tahoma;font-size: 8.5px;}.isi2 td{font: 8.5px tahoma;height:12px;background: #ffffff;color:#323232;}.isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}.isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}");
+                    bw.flush();
+                }
+                String pilihan = (String) JOptionPane.showInputDialog(null, "Silahkan pilih laporan..!", "Pilihan Cetak", JOptionPane.QUESTION_MESSAGE, null, new Object[] {
+                    "Laporan 1 (HTML)", "Laporan 2 (WPS)", "Laporan 3 (CSV)", "Laporan 4 (XLSX)"
+                }, "Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        Valid.exportHtmlSmc("DataSatuSehatServiceRequestLabPK.html", "Data Service Request Lab PK Satu Sehat", tbObat);
+                        break;
+                    case "Laporan 2 (WPS)":
+                        Valid.exportWPSSmc("DataSatuSehatServiceRequestLabPK.wps", "Data Service Request Lab PK Satu Sehat", tbObat);
+                        break;
+                    case "Laporan 3 (CSV)":
+                        Valid.exportCSVSmc("DataSatuSehatServiceRequestLabPK.csv", tbObat);
+                        break;
+                    case "Laporan 4 (XLSX)":
+                        Valid.exportXlsxSmc("DataSatuSehatServiceRequestLabPK.xlsx", tbObat);
+                        break;
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            }
+            this.setCursor(Cursor.getDefaultCursor());
+        }
     }//GEN-LAST:event_BtnPrintActionPerformed
 
     private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
@@ -651,6 +711,7 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            /*
                             json = "{" +
                                         "\"resourceType\": \"ServiceRequest\"," +
                                         "\"identifier\": [" +
@@ -704,6 +765,8 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                                             "}" +
                                         "]" +
                                     "}";
+                            */
+                            json = jsonServiceRequestSmc(i, iddokter, idpasien, false);
                             System.out.println("URL : "+link+"/ServiceRequest");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
@@ -768,6 +831,7 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            /*
                             json = "{" +
                                         "\"resourceType\": \"ServiceRequest\"," +
                                         "\"id\": \""+tbObat.getValueAt(i,16).toString()+"\"," +
@@ -822,6 +886,8 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                                             "}" +
                                         "]" +
                                     "}";
+                            */
+                            json = jsonServiceRequestSmc(i, iddokter, idpasien, true);
                             System.out.println("URL : "+link+"/ServiceRequest/"+tbObat.getValueAt(i,16).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
@@ -840,6 +906,45 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
             }
         });
     }//GEN-LAST:event_BtnUpdateActionPerformed
+
+    private String jsonServiceRequestSmc(int baris, String iddokter, String idpasien, boolean perbarui) {
+        ObjectNode servicerequest = mapper.createObjectNode();
+        servicerequest.put("resourceType", "ServiceRequest");
+        if (perbarui) {
+            servicerequest.put("id", tbObat.getValueAt(baris, 16).toString());
+        }
+        ObjectNode identifier = servicerequest.putArray("identifier").addObject();
+        identifier.put("system", "http://sys-ids.kemkes.go.id/servicerequest/" + koneksiDB.IDSATUSEHAT());
+        identifier.put("value", tbObat.getValueAt(baris, 9).toString() + "." + tbObat.getValueAt(baris, 17).toString());
+        servicerequest.put("status", "active");
+        servicerequest.put("intent", "order");
+        ObjectNode category = servicerequest.putArray("category").addObject();
+        ObjectNode categoryCoding = category.putArray("coding").addObject();
+        categoryCoding.put("system", "http://snomed.info/sct");
+        categoryCoding.put("code", "108252007");
+        categoryCoding.put("display", "Laboratory procedure");
+        ObjectNode code = servicerequest.putObject("code");
+        ObjectNode codeCoding = code.putArray("coding").addObject();
+        codeCoding.put("system", tbObat.getValueAt(baris, 14).toString());
+        codeCoding.put("code", tbObat.getValueAt(baris, 13).toString());
+        codeCoding.put("display", tbObat.getValueAt(baris, 15).toString());
+        code.put("text", tbObat.getValueAt(baris, 12).toString());
+        ObjectNode subject = servicerequest.putObject("subject");
+        subject.put("reference", "Patient/" + idpasien);
+        ObjectNode encounter = servicerequest.putObject("encounter");
+        encounter.put("reference", "Encounter/" + tbObat.getValueAt(baris, 8).toString());
+        encounter.put("display", "Permintaan " + tbObat.getValueAt(baris, 12).toString() + " atas nama pasien " + tbObat.getValueAt(baris, 3).toString() + " No.RM " + tbObat.getValueAt(baris, 2).toString() + " No.Rawat " + tbObat.getValueAt(baris, 1).toString() + ", pada tanggal " + tbObat.getValueAt(baris, 10).toString());
+        servicerequest.put("authoredOn", tbObat.getValueAt(baris, 10).toString().replaceAll(" ", "T") + "+07:00");
+        ObjectNode requester = servicerequest.putObject("requester");
+        requester.put("reference", "Practitioner/" + iddokter);
+        requester.put("display", tbObat.getValueAt(baris, 6).toString());
+        ObjectNode performer = servicerequest.putArray("performer").addObject();
+        performer.put("reference", "Organization/" + koneksiDB.IDSATUSEHAT());
+        performer.put("display", "Ruang Laborat/Petugas Laborat");
+        ObjectNode reasonCode = servicerequest.putArray("reasonCode").addObject();
+        reasonCode.put("text", tbObat.getValueAt(baris, 11).toString());
+        return servicerequest.toString();
+    }
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");

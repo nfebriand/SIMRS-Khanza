@@ -111,6 +111,7 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
              }
         };
         tbPemeriksaan.setModel(tabMode);
+        tbPemeriksaan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
         tbPemeriksaan.setPreferredScrollableViewportSize(new Dimension(500,500));
@@ -169,6 +170,7 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
         };
 
         tbObat.setModel(tabMode2);
+        tbObat.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -2306,9 +2308,12 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
 
                 if(sukses==true){
                     if(!HasilPeriksa.getText().equals("")){
+                        /*
                         Sequel.menyimpan("hasil_radiologi","?,?,?,?", "Hasil Radiologi",4,new String[]{
                             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem(),HasilPeriksa.getText()
                         });
+                        */
+                        Sequel.menyimpanSmc("hasil_radiologi", "no_rawat, tgl_periksa, jam, hasil", TNoRw.getText(), Valid.getTglSmc(Tanggal), Valid.getJamSmc(CmbJam, CmbMenit, CmbDetik), HasilPeriksa.getText());
                     }
 
                     if(!url.equals("")){
