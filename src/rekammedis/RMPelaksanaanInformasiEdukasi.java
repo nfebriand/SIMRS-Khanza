@@ -1226,9 +1226,6 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
     }
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {
-        if (ceksukses) {
-            JOptionPane.showMessageDialog(null,
-                    "Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
 
         /*
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
