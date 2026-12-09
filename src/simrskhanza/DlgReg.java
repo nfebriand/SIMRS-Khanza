@@ -95,7 +95,7 @@ import kepegawaian.DlgCariDokter2;
 import keuangan.DlgBilingParsialRalan;
 import keuangan.DlgBilingRalan;
 import keuangan.DlgLhtPiutang;
-import laporan.DlgBerkasRawat;
+import laporan.DlgBerkasRawatNonListSMC;
 import laporan.DlgDataInsidenKeselamatan;
 import laporan.DlgDiagnosaPenyakit;
 import laporan.DlgFrekuensiPenyakitRalan;
@@ -11946,6 +11946,7 @@ public final class DlgReg extends javax.swing.JDialog {
             TCari.requestFocus();
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            /*
             DlgBerkasRawat berkas=new DlgBerkasRawat(null,true);
             berkas.setJudul("::[ Berkas Digital Perawatan ]::","berkasrawat/pages");
 
@@ -11958,6 +11959,9 @@ public final class DlgReg extends javax.swing.JDialog {
             } catch (Exception ex) {
                 System.out.println("Notifikasi : "+ex);
             }
+            */
+            DlgBerkasRawatNonListSMC berkas = new DlgBerkasRawatNonListSMC(null, true);
+            berkas.tampil(TNoRw.getText());
 
             berkas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             berkas.setLocationRelativeTo(internalFrame1);
@@ -11973,6 +11977,7 @@ public final class DlgReg extends javax.swing.JDialog {
         }else{
             if(tbPetugas2.getSelectedRow()!= -1){
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                /*
                 DlgBerkasRawat berkas=new DlgBerkasRawat(null,true);
                 berkas.setJudul("::[ Berkas Digital Perawatan ]::","berkasrawat/pages");
 
@@ -11985,6 +11990,9 @@ public final class DlgReg extends javax.swing.JDialog {
                 } catch (Exception ex) {
                     System.out.println("Notifikasi : "+ex);
                 }
+                */
+                DlgBerkasRawatNonListSMC berkas = new DlgBerkasRawatNonListSMC(null, true);
+                berkas.tampil(tbPetugas2.getValueAt(tbPetugas2.getSelectedRow(),1).toString());
 
                 berkas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                 berkas.setLocationRelativeTo(internalFrame1);
