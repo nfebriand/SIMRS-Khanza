@@ -17,8 +17,15 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
@@ -29,12 +36,21 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.prefs.BackingStoreException;
+import java.util.prefs.Preferences;
+import javax.swing.BorderFactory;
+import javax.swing.JDialog;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JTable;
+import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import javax.swing.border.TitledBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -47,6 +63,36 @@ import simrskhanza.DlgCariPoli;
  */
 public final class DlgStatusDataRM extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
+    private final DefaultTableModel tabModeRanapSmc;
+    private static final String[] IDENTITAS_RALAN_SMC={"No.Rawat","Tanggal","Dokter Dituju","Nomer RM","Pasien","Poliklinik","Status"};
+    private static final int[] LEBAR_IDENTITAS_RALAN_SMC={105,65,150,65,150,130,43};
+    private static final String[] KOMPONEN_RALAN_SMC={"SOAPI","Pengkajian Medis","Pengkajian Perawat","Triase IGD","ICD 10","ICD 9","Resume"};
+    private static final int[] LEBAR_KOMPONEN_RALAN_SMC={55,100,105,70,54,54,60};
+    private static final String[] IDENTITAS_RANAP_SMC={"No.Rawat","Tgl. Masuk","Tgl. Keluar","Dokter Dituju","Nomer RM","Pasien","Bangsal","Status Pulang"};
+    private static final int[] LEBAR_IDENTITAS_RANAP_SMC={105,65,65,150,65,150,130,110};
+    private static final String[] KOMPONEN_RANAP_SMC={"SOAPI","Pengkajian Medis","Pengkajian Perawat","Triase IGD","ICD 10","ICD 9","Resume","Data Kematian"};
+    private static final int[] LEBAR_KOMPONEN_RANAP_SMC={55,100,105,70,54,54,60,90};
+    private static final String KOLOM_KELENGKAPAN_SMC="Kelengkapan";
+    private static final int LEBAR_KELENGKAPAN_SMC=90;
+    private static final String NODE_PENGATURAN_SMC="SIMRSKhanzaSMC/StatusDataRM";
+    private boolean[] komponenRalanAktifSmc;
+    private boolean[] komponenRanapAktifSmc;
+    private static final String[] TABEL_MEDIS_RALAN_SMC={
+        "penilaian_medis_ralan","penilaian_medis_igd","penilaian_medis_ralan_anak","penilaian_medis_ralan_bedah_mulut","penilaian_medis_ralan_bedah","penilaian_medis_ralan_gawat_darurat_psikiatri",
+        "penilaian_medis_ralan_geriatri","penilaian_medis_ralan_jantung","penilaian_medis_ralan_kandungan","penilaian_medis_ralan_kulitdankelamin","penilaian_medis_ralan_mata","penilaian_medis_ralan_neurologi",
+        "penilaian_medis_ralan_orthopedi","penilaian_medis_ralan_paru","penilaian_medis_ralan_penyakit_dalam","penilaian_medis_ralan_psikiatrik","penilaian_medis_ralan_rehab_medik","penilaian_medis_ralan_tht",
+        "penilaian_medis_ralan_urologi"
+    };
+    private static final String[] TABEL_PERAWAT_RALAN_SMC={
+        "penilaian_awal_keperawatan_ralan","penilaian_awal_keperawatan_igd","penilaian_awal_keperawatan_gigi","penilaian_awal_keperawatan_kebidanan","penilaian_awal_keperawatan_mata",
+        "penilaian_awal_keperawatan_ralan_bayi","penilaian_awal_keperawatan_ralan_geriatri","penilaian_awal_keperawatan_ralan_psikiatri"
+    };
+    private static final String[] TABEL_MEDIS_RANAP_SMC={
+        "penilaian_medis_ranap","penilaian_medis_ranap_jantung","penilaian_medis_ranap_kandungan","penilaian_medis_ranap_neonatus","penilaian_medis_ranap_psikiatrik"
+    };
+    private static final String[] TABEL_PERAWAT_RANAP_SMC={
+        "penilaian_awal_keperawatan_ranap","penilaian_awal_keperawatan_kebidanan_ranap","penilaian_awal_keperawatan_ranap_bayi","penilaian_awal_keperawatan_ranap_neonatus"
+    };
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -69,9 +115,19 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         this.setLocation(8,1);
         setSize(885,674);
 
+        komponenRalanAktifSmc=muatPengaturanSmc("ralan",KOMPONEN_RALAN_SMC.length);
+        komponenRanapAktifSmc=muatPengaturanSmc("ranap",KOMPONEN_RANAP_SMC.length);
+        /*
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","Tanggal","Dokter Dituju","Nomer RM","Pasien","Poliklinik","Status","SOAPI Ralan","SOAPI Ranap","Resume Ralan","Resume Ranap","Triase IGD","Askep IGD","ICD 10","ICD 9"
         }){
+             @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        };
+        */
+        tabMode=new DefaultTableModel(null,kolomSmc(IDENTITAS_RALAN_SMC,KOMPONEN_RALAN_SMC,komponenRalanAktifSmc)){
+             @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        };
+        tabModeRanapSmc=new DefaultTableModel(null,kolomSmc(IDENTITAS_RANAP_SMC,KOMPONEN_RANAP_SMC,komponenRanapAktifSmc)){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
         tbBangsal.setModel(tabMode);
@@ -79,6 +135,11 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         tbBangsal.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbBangsal.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
+        tbRanapSmc.setModel(tabModeRanapSmc);
+        tbRanapSmc.setPreferredScrollableViewportSize(new Dimension(800,800));
+        tbRanapSmc.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        /*
         for (i = 0; i < 15; i++) {
             TableColumn column = tbBangsal.getColumnModel().getColumn(i);
             if(i==0){
@@ -113,7 +174,12 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
                 column.setPreferredWidth(54);
             }
         }
-        tbBangsal.setDefaultRenderer(Object.class, new WarnaTable());
+        */
+        aturLebarKolomSmc(tbBangsal,lebarSmc(LEBAR_IDENTITAS_RALAN_SMC,LEBAR_KOMPONEN_RALAN_SMC,komponenRalanAktifSmc));
+        aturLebarKolomSmc(tbRanapSmc,lebarSmc(LEBAR_IDENTITAS_RANAP_SMC,LEBAR_KOMPONEN_RANAP_SMC,komponenRanapAktifSmc));
+        //tbBangsal.setDefaultRenderer(Object.class, new WarnaTable());
+        tbBangsal.setDefaultRenderer(Object.class,new WarnaKelengkapanSmc());
+        tbRanapSmc.setDefaultRenderer(Object.class,new WarnaKelengkapanSmc());
 
         TCari.setDocument(new batasInput((int)90).getKata(TCari));
         ChkInput.setSelected(false);
@@ -136,8 +202,11 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         jPopupMenu1 = new widget.PopupMenu();
         MnInputDiagnosa = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
+        TabRMSmc = new widget.TabPane();
         Scroll = new widget.ScrollPane();
         tbBangsal = new widget.Table();
+        ScrollRanapSmc = new widget.ScrollPane();
+        tbRanapSmc = new widget.Table();
         panelGlass5 = new widget.panelisi();
         label11 = new widget.Label();
         Tgl1 = new widget.Tanggal();
@@ -147,6 +216,7 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
         BtnAll = new widget.Button();
+        BtnPengaturanSmc = new widget.Button();
         jLabel7 = new widget.Label();
         BtnPrint = new widget.Button();
         BtnKeluar = new widget.Button();
@@ -212,6 +282,12 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
+        TabRMSmc.setBackground(new java.awt.Color(255, 255, 253));
+        TabRMSmc.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(241, 246, 236)));
+        TabRMSmc.setForeground(new java.awt.Color(50, 50, 50));
+        TabRMSmc.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        TabRMSmc.setName("TabRMSmc"); // NOI18N
+
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
@@ -229,7 +305,28 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         });
         Scroll.setViewportView(tbBangsal);
 
-        internalFrame1.add(Scroll, java.awt.BorderLayout.CENTER);
+        TabRMSmc.addTab("Rawat Jalan", Scroll);
+
+        ScrollRanapSmc.setName("ScrollRanapSmc"); // NOI18N
+        ScrollRanapSmc.setOpaque(true);
+
+        tbRanapSmc.setComponentPopupMenu(jPopupMenu1);
+        tbRanapSmc.setName("tbRanapSmc"); // NOI18N
+        tbRanapSmc.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbRanapSmcMouseClicked(evt);
+            }
+        });
+        tbRanapSmc.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                tbRanapSmcKeyPressed(evt);
+            }
+        });
+        ScrollRanapSmc.setViewportView(tbRanapSmc);
+
+        TabRMSmc.addTab("Rawat Inap", ScrollRanapSmc);
+
+        internalFrame1.add(TabRMSmc, java.awt.BorderLayout.CENTER);
 
         panelGlass5.setName("panelGlass5"); // NOI18N
         panelGlass5.setPreferredSize(new java.awt.Dimension(55, 55));
@@ -271,7 +368,6 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         panelGlass5.add(TCari);
 
         BtnCari.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
-        BtnCari.setMnemonic('2');
         BtnCari.setToolTipText("Alt+2");
         BtnCari.setName("BtnCari"); // NOI18N
         BtnCari.setPreferredSize(new java.awt.Dimension(28, 23));
@@ -288,7 +384,6 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         panelGlass5.add(BtnCari);
 
         BtnAll.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
-        BtnAll.setMnemonic('M');
         BtnAll.setToolTipText("Alt+M");
         BtnAll.setName("BtnAll"); // NOI18N
         BtnAll.setPreferredSize(new java.awt.Dimension(28, 23));
@@ -304,12 +399,23 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         });
         panelGlass5.add(BtnAll);
 
+        BtnPengaturanSmc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/73.png"))); // NOI18N
+        BtnPengaturanSmc.setMnemonic('P');
+        BtnPengaturanSmc.setToolTipText("Pengaturan komponen kelengkapan (Alt+P)");
+        BtnPengaturanSmc.setName("BtnPengaturanSmc"); // NOI18N
+        BtnPengaturanSmc.setPreferredSize(new java.awt.Dimension(30, 30));
+        BtnPengaturanSmc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPengaturanSmcActionPerformed(evt);
+            }
+        });
+        panelGlass5.add(BtnPengaturanSmc);
+
         jLabel7.setName("jLabel7"); // NOI18N
         jLabel7.setPreferredSize(new java.awt.Dimension(30, 23));
         panelGlass5.add(jLabel7);
 
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
-        BtnPrint.setMnemonic('T');
         BtnPrint.setText("Cetak");
         BtnPrint.setToolTipText("Alt+T");
         BtnPrint.setName("BtnPrint"); // NOI18N
@@ -327,7 +433,6 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         panelGlass5.add(BtnPrint);
 
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
-        BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
         BtnKeluar.setToolTipText("Alt+K");
         BtnKeluar.setName("BtnKeluar"); // NOI18N
@@ -353,7 +458,6 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         PanelInput.setLayout(new java.awt.BorderLayout(1, 1));
 
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
-        ChkInput.setMnemonic('M');
         ChkInput.setText(".: Filter Data");
         ChkInput.setBorderPainted(true);
         ChkInput.setBorderPaintedFlat(true);
@@ -387,7 +491,6 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         FormInput.add(nmpoli);
 
         BtnSeek2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnSeek2.setMnemonic('3');
         BtnSeek2.setToolTipText("Alt+3");
         BtnSeek2.setName("BtnSeek2"); // NOI18N
         BtnSeek2.setPreferredSize(new java.awt.Dimension(28, 23));
@@ -414,7 +517,6 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         FormInput.add(nmpenjab);
 
         BtnSeek3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnSeek3.setMnemonic('3');
         BtnSeek3.setToolTipText("Alt+3");
         BtnSeek3.setName("BtnSeek3"); // NOI18N
         BtnSeek3.setPreferredSize(new java.awt.Dimension(28, 23));
@@ -430,15 +532,15 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
         });
         FormInput.add(BtnSeek3);
 
-        jLabel18.setText("Status :");
+        jLabel18.setText("Kelengkapan :");
         jLabel18.setName("jLabel18"); // NOI18N
-        jLabel18.setPreferredSize(new java.awt.Dimension(75, 23));
+        jLabel18.setPreferredSize(new java.awt.Dimension(85, 23));
         FormInput.add(jLabel18);
 
-        Status.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "Ralan", "Ranap" }));
+        Status.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "Belum Lengkap", "Lengkap" }));
         Status.setLightWeightPopupEnabled(false);
         Status.setName("Status"); // NOI18N
-        Status.setPreferredSize(new java.awt.Dimension(92, 23));
+        Status.setPreferredSize(new java.awt.Dimension(115, 23));
         FormInput.add(Status);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
@@ -718,10 +820,12 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;
         }
-        if(tabMode.getRowCount()==0){
+        //if(tabMode.getRowCount()==0){
+        if(tabelAktifSmc().getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnPrint.requestFocus();
-        }else if(tabMode.getRowCount()!=0){
+        //}else if(tabMode.getRowCount()!=0){
+        }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             try {
                 try (BufferedWriter bw = new BufferedWriter(new FileWriter(new File("file2.css")))) {
@@ -731,18 +835,23 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
                 String pilihan = (String) JOptionPane.showInputDialog(null, "Silahkan pilih laporan..!", "Pilihan Cetak", JOptionPane.QUESTION_MESSAGE, null, new Object[] {
                     "Laporan 1 (HTML)", "Laporan 2 (WPS)", "Laporan 3 (CSV)", "Laporan 4 (XLSX)"
                 }, "Laporan 1 (HTML)");
+                String jenisSmc=TabRMSmc.getTitleAt(TabRMSmc.getSelectedIndex()).toUpperCase();
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
-                        Valid.exportHtmlSmc("StatusDataRM.html", "REKAP STATUS DATA REKAM MEDIS PASIEN PERIODE " + Tgl1.getSelectedItem().toString() + " s.d. " + Tgl2.getSelectedItem().toString(), tbBangsal);
+                        //Valid.exportHtmlSmc("StatusDataRM.html", "REKAP STATUS DATA REKAM MEDIS PASIEN PERIODE " + Tgl1.getSelectedItem().toString() + " s.d. " + Tgl2.getSelectedItem().toString(), tbBangsal);
+                        Valid.exportHtmlSmc("StatusDataRM.html", "REKAP STATUS DATA REKAM MEDIS PASIEN " + jenisSmc + " PERIODE " + Tgl1.getSelectedItem().toString() + " s.d. " + Tgl2.getSelectedItem().toString(), tabelAktifSmc());
                         break;
                     case "Laporan 2 (WPS)":
-                        Valid.exportWPSSmc("StatusDataRM.wps", "REKAP STATUS DATA REKAM MEDIS PASIEN PERIODE " + Tgl1.getSelectedItem().toString() + " s.d. " + Tgl2.getSelectedItem().toString(), tbBangsal);
+                        //Valid.exportWPSSmc("StatusDataRM.wps", "REKAP STATUS DATA REKAM MEDIS PASIEN PERIODE " + Tgl1.getSelectedItem().toString() + " s.d. " + Tgl2.getSelectedItem().toString(), tbBangsal);
+                        Valid.exportWPSSmc("StatusDataRM.wps", "REKAP STATUS DATA REKAM MEDIS PASIEN " + jenisSmc + " PERIODE " + Tgl1.getSelectedItem().toString() + " s.d. " + Tgl2.getSelectedItem().toString(), tabelAktifSmc());
                         break;
                     case "Laporan 3 (CSV)":
-                        Valid.exportCSVSmc("StatusDataRM.csv", tbBangsal);
+                        //Valid.exportCSVSmc("StatusDataRM.csv", tbBangsal);
+                        Valid.exportCSVSmc("StatusDataRM.csv", tabelAktifSmc());
                         break;
                     case "Laporan 4 (XLSX)":
-                        Valid.exportXlsxSmc("StatusDataRM.xlsx", tbBangsal);
+                        //Valid.exportXlsxSmc("StatusDataRM.xlsx", tbBangsal);
+                        Valid.exportXlsxSmc("StatusDataRM.xlsx", tabelAktifSmc());
                         break;
                 }
             } catch (Exception e) {
@@ -789,6 +898,73 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
             }
         }
     }//GEN-LAST:event_tbBangsalKeyPressed
+
+    private void tbRanapSmcMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbRanapSmcMouseClicked
+        if(tabModeRanapSmc.getRowCount()!=0){
+            try {
+                getData();
+            } catch (java.lang.NullPointerException e) {
+            }
+        }
+    }//GEN-LAST:event_tbRanapSmcMouseClicked
+
+    private void tbRanapSmcKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbRanapSmcKeyPressed
+        if(tabModeRanapSmc.getRowCount()!=0){
+            if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
+                try {
+                    getData();
+                } catch (java.lang.NullPointerException e) {
+                }
+            }
+        }
+    }//GEN-LAST:event_tbRanapSmcKeyPressed
+
+    private void BtnPengaturanSmcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPengaturanSmcActionPerformed
+        JDialog dialog=new JDialog(this,"Pengaturan Komponen Kelengkapan",true);
+        widget.CekBox[] pilihanRalan=new widget.CekBox[KOMPONEN_RALAN_SMC.length];
+        widget.CekBox[] pilihanRanap=new widget.CekBox[KOMPONEN_RANAP_SMC.length];
+        JPanel isi=new JPanel(new GridLayout(1,2,8,0));
+        isi.setBackground(new Color(255,255,253));
+        isi.setBorder(BorderFactory.createEmptyBorder(8,8,4,8));
+        isi.add(panelKelompokSmc("Kelompok 1 : Rawat Jalan",KOMPONEN_RALAN_SMC,komponenRalanAktifSmc,pilihanRalan));
+        isi.add(panelKelompokSmc("Kelompok 2 : Rawat Inap",KOMPONEN_RANAP_SMC,komponenRanapAktifSmc,pilihanRanap));
+        widget.Button simpan=new widget.Button();
+        simpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png")));
+        simpan.setText("Simpan");
+        simpan.setPreferredSize(new Dimension(100,30));
+        widget.Button batal=new widget.Button();
+        batal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png")));
+        batal.setText("Batal");
+        batal.setPreferredSize(new Dimension(100,30));
+        JPanel tombol=new JPanel(new FlowLayout(FlowLayout.RIGHT,5,5));
+        tombol.setBackground(new Color(255,255,253));
+        tombol.add(simpan);
+        tombol.add(batal);
+        simpan.addActionListener((ActionEvent e) -> {
+            boolean[] ralan=ambilPilihanSmc(pilihanRalan);
+            boolean[] ranap=ambilPilihanSmc(pilihanRanap);
+            if(!adaYangAktifSmc(ralan)||!adaYangAktifSmc(ranap)){
+                JOptionPane.showMessageDialog(dialog,"Minimal satu komponen harus aktif pada setiap kelompok...!!!!");
+                return;
+            }
+            komponenRalanAktifSmc=ralan;
+            komponenRanapAktifSmc=ranap;
+            simpanPengaturanSmc("ralan",ralan);
+            simpanPengaturanSmc("ranap",ranap);
+            dialog.dispose();
+            Valid.tabelKosong(tabMode);
+            Valid.tabelKosong(tabModeRanapSmc);
+            terapkanKolomSmc();
+            runBackground(() ->tampil());
+        });
+        batal.addActionListener((ActionEvent e) -> dialog.dispose());
+        dialog.getContentPane().setBackground(new Color(255,255,253));
+        dialog.getContentPane().add(isi,BorderLayout.CENTER);
+        dialog.getContentPane().add(tombol,BorderLayout.SOUTH);
+        dialog.pack();
+        dialog.setLocationRelativeTo(internalFrame1);
+        dialog.setVisible(true);
+    }//GEN-LAST:event_BtnPengaturanSmcActionPerformed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
        runBackground(() ->tampil());
@@ -946,12 +1122,23 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSeek3KeyPressed
 
     private void MnInputDiagnosaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnInputDiagnosaActionPerformed
+        /*
         if(tbBangsal.getSelectedRow()!= -1){
             DlgDiagnosaPenyakit penyakit=new DlgDiagnosaPenyakit(null,false);
             penyakit.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             penyakit.setLocationRelativeTo(internalFrame1);
             penyakit.isCek();
             penyakit.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString(),Tgl1.getDate(),Tgl2.getDate(),tbBangsal.getValueAt(tbBangsal.getSelectedRow(),6).toString());
+            penyakit.setVisible(true);
+        }
+        */
+        JTable tabel=tabelAktifSmc();
+        if((tabel.getSelectedRow()!= -1)&&(!tabel.getValueAt(tabel.getSelectedRow(),0).toString().equals(""))){
+            DlgDiagnosaPenyakit penyakit=new DlgDiagnosaPenyakit(null,false);
+            penyakit.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penyakit.setLocationRelativeTo(internalFrame1);
+            penyakit.isCek();
+            penyakit.setNoRm(tabel.getValueAt(tabel.getSelectedRow(),0).toString(),Tgl1.getDate(),Tgl2.getDate(),TabRMSmc.getSelectedIndex()==0?"Ralan":"Ranap");
             penyakit.setVisible(true);
         }
     }//GEN-LAST:event_MnInputDiagnosaActionPerformed
@@ -1001,6 +1188,7 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
     private widget.Button BtnAll;
     private widget.Button BtnCari;
     private widget.Button BtnKeluar;
+    private widget.Button BtnPengaturanSmc;
     private widget.Button BtnPrint;
     private widget.Button BtnSeek2;
     private widget.Button BtnSeek3;
@@ -1009,9 +1197,11 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
     private widget.MenuItem MnInputDiagnosa;
     private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;
+    private widget.ScrollPane ScrollRanapSmc;
     private widget.ComboBox Status;
     private widget.TextBox TCari;
     private widget.TextBox TKd;
+    private widget.TabPane TabRMSmc;
     private widget.Tanggal Tgl1;
     private widget.Tanggal Tgl2;
     private widget.InternalFrame internalFrame1;
@@ -1029,8 +1219,10 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
     private widget.TextBox nmpoli;
     private widget.panelisi panelGlass5;
     private widget.Table tbBangsal;
+    private widget.Table tbRanapSmc;
     // End of variables declaration//GEN-END:variables
 
+    /*
     public void tampil(){
         try{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1138,11 +1330,346 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
             System.out.println("Notifikasi : "+e);
         }
     }
+    */
+
+    public void tampil(){
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        tampilRalanSmc();
+        tampilRanapSmc();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void tampilRalanSmc(){
+        Valid.tabelKosong(tabMode);
+        int[] ada=new int[KOMPONEN_RALAN_SMC.length];
+        int[] tidak=new int[ada.length];
+        String cari=TCari.getText().trim();
+        try(PreparedStatement psRalan=koneksi.prepareStatement(
+                "select reg_periksa.no_rawat,reg_periksa.tgl_registrasi,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,poliklinik.nm_poli,reg_periksa.status_lanjut,"+
+                "reg_periksa.kd_poli='IGDK' as igd,"+
+                pilihSmc(komponenRalanAktifSmc[0],adaSmc("pemeriksaan_ralan"),"soapi")+","+
+                pilihSmc(komponenRalanAktifSmc[1],adaSmc(TABEL_MEDIS_RALAN_SMC),"medis")+","+
+                pilihSmc(komponenRalanAktifSmc[2],adaSmc(TABEL_PERAWAT_RALAN_SMC),"perawat")+","+
+                pilihSmc(komponenRalanAktifSmc[3],adaSmc("data_triase_igd"),"triase")+","+
+                pilihSmc(komponenRalanAktifSmc[4],"exists(select 1 from diagnosa_pasien where diagnosa_pasien.no_rawat=reg_periksa.no_rawat and diagnosa_pasien.status='Ralan')","icd10")+","+
+                pilihSmc(komponenRalanAktifSmc[5],"exists(select 1 from prosedur_pasien where prosedur_pasien.no_rawat=reg_periksa.no_rawat and prosedur_pasien.status='Ralan')","icd9")+","+
+                pilihSmc(komponenRalanAktifSmc[5],adaSmc("rawat_jl_dr","rawat_jl_pr","rawat_jl_drpr"),"tindakan")+","+
+                pilihSmc(komponenRalanAktifSmc[6],adaSmc("resume_pasien"),"resume")+" "+
+                "from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where "+
+                "reg_periksa.status_lanjut='Ralan' and concat(reg_periksa.kd_poli,poliklinik.nm_poli) like ? and concat(reg_periksa.kd_pj,penjab.png_jawab) like ? "+
+                "and reg_periksa.tgl_registrasi between ? and ? "+
+                (cari.equals("")?"":"and (reg_periksa.no_rawat like ? or dokter.nm_dokter like ? or reg_periksa.no_rkm_medis like ? or "+
+                "pasien.nm_pasien like ? or poliklinik.nm_poli like ? or penjab.png_jawab like ?) ")+"order by reg_periksa.tgl_registrasi,reg_periksa.no_rawat")){
+            int urut=1;
+            psRalan.setString(urut++,"%"+kdpoli.getText()+nmpoli.getText()+"%");
+            psRalan.setString(urut++,"%"+kdpenjab.getText()+nmpenjab.getText()+"%");
+            psRalan.setString(urut++,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+            psRalan.setString(urut++,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+            if(!cari.equals("")){
+                for(int x=0;x<6;x++){
+                    psRalan.setString(urut++,"%"+cari+"%");
+                }
+            }
+            try(ResultSet rsRalan=psRalan.executeQuery()){
+                while(rsRalan.next()){
+                    boolean igd=rsRalan.getInt("igd")==1;
+                    String[] nilai={
+                        statusSmc(rsRalan.getInt("soapi")==1,true),
+                        statusSmc(rsRalan.getInt("medis")==1,true),
+                        statusSmc(rsRalan.getInt("perawat")==1,true),
+                        statusSmc(rsRalan.getInt("triase")==1,igd),
+                        statusSmc(rsRalan.getInt("icd10")==1,true),
+                        statusSmc(rsRalan.getInt("icd9")==1,rsRalan.getInt("tindakan")==1),
+                        statusSmc(rsRalan.getInt("resume")==1,true)
+                    };
+                    tambahBarisSmc(tabMode,new Object[]{
+                        rsRalan.getString("no_rawat"),rsRalan.getString("tgl_registrasi"),rsRalan.getString("nm_dokter"),rsRalan.getString("no_rkm_medis"),rsRalan.getString("nm_pasien"),
+                        rsRalan.getString("nm_poli"),rsRalan.getString("status_lanjut")
+                    },nilai,komponenRalanAktifSmc,ada,tidak);
+                }
+            }
+            tambahRingkasanSmc(tabMode,IDENTITAS_RALAN_SMC.length,komponenRalanAktifSmc,ada,tidak);
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }
+    }
+
+    private void tampilRanapSmc(){
+        Valid.tabelKosong(tabModeRanapSmc);
+        int[] ada=new int[KOMPONEN_RANAP_SMC.length];
+        int[] tidak=new int[ada.length];
+        String cari=TCari.getText().trim();
+        try(PreparedStatement psRanap=koneksi.prepareStatement(
+                "select reg_periksa.no_rawat,min(kamar_inap.tgl_masuk) as tgl_masuk,max(kamar_inap.tgl_keluar) as tgl_keluar,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
+                "(select bangsal.nm_bangsal from kamar_inap ki inner join kamar on ki.kd_kamar=kamar.kd_kamar inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal "+
+                "where ki.no_rawat=reg_periksa.no_rawat order by ki.tgl_masuk desc,ki.jam_masuk desc limit 1) as nm_bangsal,"+
+                "(select ki.stts_pulang from kamar_inap ki where ki.no_rawat=reg_periksa.no_rawat order by ki.tgl_masuk desc,ki.jam_masuk desc limit 1) as stts_akhir,"+
+                "sum(kamar_inap.stts_pulang='-') as masih,reg_periksa.kd_poli='IGDK' as igd,"+
+                pilihSmc(komponenRanapAktifSmc[0],adaSmc("pemeriksaan_ranap"),"soapi")+","+
+                pilihSmc(komponenRanapAktifSmc[1],adaSmc(TABEL_MEDIS_RANAP_SMC),"medis")+","+
+                pilihSmc(komponenRanapAktifSmc[2],adaSmc(TABEL_PERAWAT_RANAP_SMC),"perawat")+","+
+                pilihSmc(komponenRanapAktifSmc[3],adaSmc("data_triase_igd"),"triase")+","+
+                pilihSmc(komponenRanapAktifSmc[4],"exists(select 1 from diagnosa_pasien where diagnosa_pasien.no_rawat=reg_periksa.no_rawat and diagnosa_pasien.status='Ranap')","icd10")+","+
+                pilihSmc(komponenRanapAktifSmc[5],"exists(select 1 from prosedur_pasien where prosedur_pasien.no_rawat=reg_periksa.no_rawat and prosedur_pasien.status='Ranap')","icd9")+","+
+                pilihSmc(komponenRanapAktifSmc[5],adaSmc("rawat_inap_dr","rawat_inap_pr","rawat_inap_drpr"),"tindakan")+","+
+                pilihSmc(komponenRanapAktifSmc[6],adaSmc("resume_pasien_ranap"),"resume")+","+
+                pilihSmc(komponenRanapAktifSmc[7],"exists(select 1 from pasien_mati where pasien_mati.no_rkm_medis=reg_periksa.no_rkm_medis)","kematian")+" "+
+                "from reg_periksa inner join kamar_inap on reg_periksa.no_rawat=kamar_inap.no_rawat inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter "+
+                "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
+                "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where "+
+                "concat(reg_periksa.kd_poli,poliklinik.nm_poli) like ? and concat(reg_periksa.kd_pj,penjab.png_jawab) like ? "+
+                (cari.equals("")?"":"and (reg_periksa.no_rawat like ? or dokter.nm_dokter like ? or reg_periksa.no_rkm_medis like ? or "+
+                "pasien.nm_pasien like ? or poliklinik.nm_poli like ? or penjab.png_jawab like ?) ")+
+                "group by reg_periksa.no_rawat,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,reg_periksa.kd_poli "+
+                "having min(kamar_inap.tgl_masuk)<=? and (sum(kamar_inap.stts_pulang='-')>0 or max(kamar_inap.tgl_keluar)>=?) "+
+                "order by min(kamar_inap.tgl_masuk),reg_periksa.no_rawat")){
+            int urut=1;
+            psRanap.setString(urut++,"%"+kdpoli.getText()+nmpoli.getText()+"%");
+            psRanap.setString(urut++,"%"+kdpenjab.getText()+nmpenjab.getText()+"%");
+            if(!cari.equals("")){
+                for(int x=0;x<6;x++){
+                    psRanap.setString(urut++,"%"+cari+"%");
+                }
+            }
+            psRanap.setString(urut++,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+            psRanap.setString(urut++,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+            try(ResultSet rsRanap=psRanap.executeQuery()){
+                while(rsRanap.next()){
+                    boolean igd=rsRanap.getInt("igd")==1;
+                    boolean masih=rsRanap.getInt("masih")>0;
+                    boolean sudahpulang=!masih;
+                    boolean meninggal="Meninggal".equals(rsRanap.getString("stts_akhir"));
+                    String[] nilai={
+                        statusSmc(rsRanap.getInt("soapi")==1,true),
+                        statusSmc(rsRanap.getInt("medis")==1,true),
+                        statusSmc(rsRanap.getInt("perawat")==1,true),
+                        statusSmc(rsRanap.getInt("triase")==1,igd),
+                        statusSmc(rsRanap.getInt("icd10")==1,sudahpulang),
+                        statusSmc(rsRanap.getInt("icd9")==1,sudahpulang&&rsRanap.getInt("tindakan")==1),
+                        statusSmc(rsRanap.getInt("resume")==1,sudahpulang),
+                        statusSmc(rsRanap.getInt("kematian")==1,meninggal)
+                    };
+                    tambahBarisSmc(tabModeRanapSmc,new Object[]{
+                        rsRanap.getString("no_rawat"),rsRanap.getString("tgl_masuk"),masih?"-":rsRanap.getString("tgl_keluar"),rsRanap.getString("nm_dokter"),rsRanap.getString("no_rkm_medis"),
+                        rsRanap.getString("nm_pasien"),rsRanap.getString("nm_bangsal"),masih?"Masih Dirawat":rsRanap.getString("stts_akhir")
+                    },nilai,komponenRanapAktifSmc,ada,tidak);
+                }
+            }
+            tambahRingkasanSmc(tabModeRanapSmc,IDENTITAS_RANAP_SMC.length,komponenRanapAktifSmc,ada,tidak);
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }
+    }
+
+    private String adaSmc(String... tabel){
+        StringBuilder sql=new StringBuilder("(");
+        for(int x=0;x<tabel.length;x++){
+            if(x>0){
+                sql.append(" or ");
+            }
+            sql.append("exists(select 1 from ").append(tabel[x]).append(" where ").append(tabel[x]).append(".no_rawat=reg_periksa.no_rawat)");
+        }
+        return sql.append(")").toString();
+    }
+
+    private String statusSmc(boolean ada,boolean berlaku){
+        if(ada){
+            return "Ada";
+        }
+        return berlaku?"Tidak Ada":"-";
+    }
+
+    private String pilihSmc(boolean aktif,String ekspresi,String alias){
+        if(aktif){
+            return ekspresi+" as "+alias;
+        }
+        return "0 as "+alias;
+    }
+
+    private void tambahBarisSmc(DefaultTableModel model,Object[] identitas,String[] nilai,boolean[] aktif,int[] ada,int[] tidak){
+        int berlaku=0,terisi=0,jumlahAktif=0;
+        for(int x=0;x<nilai.length;x++){
+            if(!aktif[x]){
+                continue;
+            }
+            jumlahAktif++;
+            if("Ada".equals(nilai[x])){
+                terisi++;
+                berlaku++;
+            }else if("Tidak Ada".equals(nilai[x])){
+                berlaku++;
+            }
+        }
+        boolean lengkap=terisi==berlaku;
+        String filter=Status.getSelectedItem().toString();
+        if(("Lengkap".equals(filter)&&!lengkap)||("Belum Lengkap".equals(filter)&&lengkap)){
+            return;
+        }
+        Object[] baris=new Object[identitas.length+jumlahAktif+1];
+        System.arraycopy(identitas,0,baris,0,identitas.length);
+        int posisi=identitas.length;
+        for(int x=0;x<nilai.length;x++){
+            if(!aktif[x]){
+                continue;
+            }
+            baris[posisi++]=nilai[x];
+            if("Ada".equals(nilai[x])){
+                ada[x]++;
+            }else if("Tidak Ada".equals(nilai[x])){
+                tidak[x]++;
+            }
+        }
+        baris[baris.length-1]=berlaku==0?"-":terisi+"/"+berlaku+" ("+(terisi*100/berlaku)+"%)";
+        model.addRow(baris);
+    }
+
+    private void tambahRingkasanSmc(DefaultTableModel model,int jumlahIdentitas,boolean[] aktif,int[] ada,int[] tidak){
+        if(model.getRowCount()==0){
+            return;
+        }
+        Object[] barisAda=new Object[model.getColumnCount()];
+        Object[] barisTidak=new Object[model.getColumnCount()];
+        Arrays.fill(barisAda,"");
+        Arrays.fill(barisTidak,"");
+        barisAda[jumlahIdentitas-2]="Status Data Ada";
+        barisAda[jumlahIdentitas-1]=":";
+        barisTidak[jumlahIdentitas-2]="Status Data Tidak Ada";
+        barisTidak[jumlahIdentitas-1]=":";
+        int posisi=jumlahIdentitas;
+        for(int x=0;x<ada.length;x++){
+            if(!aktif[x]){
+                continue;
+            }
+            barisAda[posisi]=ada[x];
+            barisTidak[posisi]=tidak[x];
+            posisi++;
+        }
+        model.addRow(barisAda);
+        model.addRow(barisTidak);
+    }
+
+    private Object[] kolomSmc(String[] identitas,String[] komponen,boolean[] aktif){
+        ArrayList<Object> kolom=new ArrayList<>(Arrays.asList((Object[])identitas));
+        for(int x=0;x<komponen.length;x++){
+            if(aktif[x]){
+                kolom.add(komponen[x]);
+            }
+        }
+        kolom.add(KOLOM_KELENGKAPAN_SMC);
+        return kolom.toArray();
+    }
+
+    private int[] lebarSmc(int[] identitas,int[] komponen,boolean[] aktif){
+        ArrayList<Integer> lebar=new ArrayList<>();
+        for(int x=0;x<identitas.length;x++){
+            lebar.add(identitas[x]);
+        }
+        for(int x=0;x<komponen.length;x++){
+            if(aktif[x]){
+                lebar.add(komponen[x]);
+            }
+        }
+        lebar.add(LEBAR_KELENGKAPAN_SMC);
+        int[] hasil=new int[lebar.size()];
+        for(int x=0;x<hasil.length;x++){
+            hasil[x]=lebar.get(x);
+        }
+        return hasil;
+    }
+
+    private void terapkanKolomSmc(){
+        tabMode.setColumnIdentifiers(kolomSmc(IDENTITAS_RALAN_SMC,KOMPONEN_RALAN_SMC,komponenRalanAktifSmc));
+        aturLebarKolomSmc(tbBangsal,lebarSmc(LEBAR_IDENTITAS_RALAN_SMC,LEBAR_KOMPONEN_RALAN_SMC,komponenRalanAktifSmc));
+        tabModeRanapSmc.setColumnIdentifiers(kolomSmc(IDENTITAS_RANAP_SMC,KOMPONEN_RANAP_SMC,komponenRanapAktifSmc));
+        aturLebarKolomSmc(tbRanapSmc,lebarSmc(LEBAR_IDENTITAS_RANAP_SMC,LEBAR_KOMPONEN_RANAP_SMC,komponenRanapAktifSmc));
+    }
+
+    private boolean[] muatPengaturanSmc(String kelompok,int jumlah){
+        boolean[] aktif=new boolean[jumlah];
+        Arrays.fill(aktif,true);
+        try{
+            Preferences pengaturan=Preferences.userRoot().node(NODE_PENGATURAN_SMC);
+            for(int x=0;x<jumlah;x++){
+                aktif[x]=pengaturan.getBoolean(kelompok+"."+x,true);
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }
+        boolean adaAktif=false;
+        for(int x=0;x<jumlah;x++){
+            adaAktif=adaAktif||aktif[x];
+        }
+        if(!adaAktif){
+            Arrays.fill(aktif,true);
+        }
+        return aktif;
+    }
+
+    private void simpanPengaturanSmc(String kelompok,boolean[] aktif){
+        try{
+            Preferences pengaturan=Preferences.userRoot().node(NODE_PENGATURAN_SMC);
+            for(int x=0;x<aktif.length;x++){
+                pengaturan.putBoolean(kelompok+"."+x,aktif[x]);
+            }
+            pengaturan.flush();
+        }catch(BackingStoreException e){
+            System.out.println("Notifikasi : "+e);
+        }
+    }
+
+    private JPanel panelKelompokSmc(String judul,String[] komponen,boolean[] aktif,widget.CekBox[] pilihan){
+        JPanel panel=new JPanel(new GridLayout(0,1,0,2));
+        panel.setBackground(new Color(255,255,253));
+        panel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(240,245,235)),judul,TitledBorder.DEFAULT_JUSTIFICATION,TitledBorder.DEFAULT_POSITION,new Font("Tahoma",0,11),new Color(50,50,50)));
+        for(int x=0;x<komponen.length;x++){
+            pilihan[x]=new widget.CekBox();
+            pilihan[x].setText(komponen[x]);
+            pilihan[x].setSelected(aktif[x]);
+            pilihan[x].setPreferredSize(new Dimension(180,23));
+            panel.add(pilihan[x]);
+        }
+        return panel;
+    }
+
+    private boolean[] ambilPilihanSmc(widget.CekBox[] pilihan){
+        boolean[] aktif=new boolean[pilihan.length];
+        for(int x=0;x<pilihan.length;x++){
+            aktif[x]=pilihan[x].isSelected();
+        }
+        return aktif;
+    }
+
+    private boolean adaYangAktifSmc(boolean[] aktif){
+        for(int x=0;x<aktif.length;x++){
+            if(aktif[x]){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void aturLebarKolomSmc(JTable tabel,int[] lebar){
+        for(int x=0;x<lebar.length;x++){
+            tabel.getColumnModel().getColumn(x).setPreferredWidth(lebar[x]);
+        }
+    }
+
+    private JTable tabelAktifSmc(){
+        return TabRMSmc.getSelectedIndex()==0?tbBangsal:tbRanapSmc;
+    }
 
     private void getData() {
+        /*
         int row=tbBangsal.getSelectedRow();
         if(row!= -1){
             TKd.setText(tabMode.getValueAt(row,0).toString());
+        }
+        */
+        JTable tabel=tabelAktifSmc();
+        int row=tabel.getSelectedRow();
+        if(row!= -1){
+            TKd.setText(tabel.getValueAt(row,0).toString());
         }
     }
 
@@ -1190,5 +1717,26 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
     public void dispose() {
         executor.shutdownNow();
         super.dispose();
+    }
+
+    private static final class WarnaKelengkapanSmc extends WarnaTable {
+        private static final long serialVersionUID = 1L;
+        private static final Color ADA = new Color(22, 120, 70);
+        private static final Color TIDAK_ADA = new Color(200, 30, 30);
+
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+            Component component = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+            boolean tengah = (value instanceof Integer) || "Ada".equals(value) || "Tidak Ada".equals(value) || "-".equals(value) || (column == table.getColumnCount() - 1);
+            setHorizontalAlignment(tengah ? SwingConstants.CENTER : SwingConstants.LEADING);
+            if (!isSelected) {
+                if ("Ada".equals(value)) {
+                    component.setForeground(ADA);
+                } else if ("Tidak Ada".equals(value)) {
+                    component.setForeground(TIDAK_ADA);
+                }
+            }
+            return component;
+        }
     }
 }
